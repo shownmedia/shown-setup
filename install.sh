@@ -74,6 +74,10 @@ claude plugin marketplace update shown >/dev/null 2>&1 || true
 for p in shown-core keep-awake-charging; do
   claude plugin list 2>/dev/null | grep -q "$p@shown" || claude plugin install "$p@shown"
 done
+# Running this again brings every Shown plugin already installed up to date.
+for p in $(claude plugin list 2>/dev/null | grep -oE '[a-z-]+@shown( |$)' | tr -d ' ' | sort -u); do
+  claude plugin update "$p" || true
+done
 bash "$HOME/.claude/plugins/marketplaces/shown/plugins/shown-core/skills/shown-setup/scripts/settings.sh" || true
 
 # 6b. Obsidian, opened on a vault of what Claude knows (live links, nothing copied): its memory of you,
